@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Update Record - Vehicle Parking Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mt-4 mb-4">Update Parking Record</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h3><i class="bi bi-pencil"></i> Update Record #{{ record.get('seq_id', record['_id']) }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Current Vehicle Number</label>
+                        <input type="text" class="form-control" value="{{ record['vehicle_no'] }}" disabled>
+                    </div>
+                    
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="owner_name" class="form-label">New Owner Name</label>
+                            <input type="text" class="form-control" id="owner_name" name="owner_name" 
+                                   placeholder="Leave blank to keep current: {{ record['owner_name'] }}">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="slot_no" class="form-label">New Slot Number</label>
+                            <input type="number" class="form-control" id="slot_no" name="slot_no" 
+                                   placeholder="Leave blank to keep current: {{ record['slot_no'] }}">
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-pencil"></i> Update Record
+                            </button>
+                            <a href="{{ url_for('current') }}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel and Return
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5><i class="bi bi-info-circle"></i> Current Details</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>ID:</strong> {{ record.get('seq_id', 'N/A') }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Vehicle Number:</strong> {{ record['vehicle_no'] }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Current Owner:</strong> {{ record['owner_name'] }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Current Slot:</strong> {{ record['slot_no'] }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Status:</strong> 
+                            <span class="badge bg-success">PARKED</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5><i class="bi bi-exclamation-triangle"></i> Important Notes</h5>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Leave fields blank to keep current values</li>
+                        <li>Only PARKED vehicles can be updated</li>
+                        <li>Changes take effect immediately</li>
+                        <li>Slot numbers should be unique for active parking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

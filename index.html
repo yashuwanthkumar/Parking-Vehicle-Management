@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Vehicle Parking Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mt-4 mb-4">Vehicle Parking Management System</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="bi bi-speedometer2"></i> System Dashboard</h3>
+                </div>
+                <div class="card-body">
+                    <p>Welcome to the Vehicle Parking Management System. This professional web interface allows you to manage vehicle parking entries with ease.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-plus-circle-fill text-success" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Park Vehicles</h5>
+                                    <p class="card-text">Register new vehicles entering the parking facility.</p>
+                                    <a href="{{ url_for('park') }}" class="btn btn-primary">Park Vehicle</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-list-check text-info" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Current Vehicles</h5>
+                                    <p class="card-text">View all currently parked vehicles.</p>
+                                    <a href="{{ url_for('current') }}" class="btn btn-info text-white">View Current</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-clock-history text-warning" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Parking History</h5>
+                                    <p class="card-text">Access complete parking records and history.</p>
+                                    <a href="{{ url_for('history') }}" class="btn btn-warning text-white">View History</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5><i class="bi bi-info-circle"></i> System Features</h5>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>Full CRUD operations for parking management</li>
+                        <li>Real-time view of currently parked vehicles</li>
+                        <li>Comprehensive search functionality</li>
+                        <li>Professional web interface with responsive design</li>
+                        <li>Data validation and error handling</li>
+                        <li>Secure database operations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5><i class="bi bi-lightning"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('park') }}" class="btn btn-success"><i class="bi bi-plus-circle"></i> Park New Vehicle</a>
+                        <a href="{{ url_for('current') }}" class="btn btn-info text-white"><i class="bi bi-list-check"></i> View Current Vehicles</a>
+                        <a href="{{ url_for('search') }}" class="btn btn-warning text-white"><i class="bi bi-search"></i> Search Records</a>
+                        <a href="{{ url_for('history') }}" class="btn btn-secondary"><i class="bi bi-archive"></i> View All History</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
